@@ -79,3 +79,9 @@ SYSTEM-FOUNDATION → WAVE-- → disturbance → propagation → observation →
 - [Ω-LIGHT-007 Fourier-mode eigenvalue results](experiments/omega_light_007_amplification.csv)
 
 Ω-LIGHT-007 is INCOMPLETE. A single-Fourier-mode amplification check found no growing eigenmode for six tested grid/damping cases, but the exact discrete energy identity for the explicit ADE recurrence has not yet been derived. No energy PASS or all-mode stability claim is made.
+
+- [Ω-LIGHT-007B all-Fourier-mode amplification runner](experiments/omega_light_007b_all_modes.py)
+- [Ω-LIGHT-007B all-mode amplification results](experiments/omega_light_007b_all_modes.csv)
+- [Ω-LIGHT-007B all-mode audit report](docs/OMEGA-LIGHT-007B-ALL-MODE-AMPLIFICATION-2026-12-30.md)
+
+Ω-LIGHT-007B checks every unique Fourier mode on three periodic grids for two damping settings. No growing eigenmode was observed within these tested configurations. The exact discrete energy identity remains unproven; Ω-LIGHT-007 is still INCOMPLETE.
