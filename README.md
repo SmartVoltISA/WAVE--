@@ -20,3 +20,10 @@ SYSTEM-FOUNDATION → WAVE-- → disturbance → propagation → observation →
 - [Ω-WAVE-002 preregistration](docs/OMEGA-WAVE-002-PREREGISTRATION-2026-12-30.md)
 
 Ω-WAVE-001 is a Kuramoto-type phase-oscillator network experiment, not a Maxwell-equation simulation. It is exploratory and must not be interpreted as direct evidence about electromagnetic radiation or matter formation.
+
+## Ω-LIGHT
+- [Ω-LIGHT-001 exploratory 1-D Maxwell/Yee dielectric-slab report](docs/OMEGA-LIGHT-001-EXPLORATORY-REPORT-2026-12-30.md)
+- [Ω-LIGHT-001 runner](experiments/omega_light_001.py)
+- [Ω-LIGHT-001 probe diagnostics](experiments/omega_light_001_summary.csv)
+
+Ω-LIGHT-001 is an exploratory numerical test. Its E² probe ratios are not a complete Poynting-flux energy balance and must not be presented as validated physical energy fractions.
