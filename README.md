@@ -62,3 +62,6 @@ SYSTEM-FOUNDATION → WAVE-- → disturbance → propagation → observation →
 - [Oscillator identity numerical results](experiments/omega_light_005a_oscillator_energy.csv)
 
 Ω-LIGHT-005A validates the isolated centered Lorentz ADE oscillator energy identity only. It is not a global Maxwell/Yee energy-balance validation.
+- [Ω-LIGHT-005A coupled Maxwell–Lorentz energy audit](docs/OMEGA-LIGHT-005A-COUPLED-ENERGY-AUDIT-2026-12-30.md)
+- [Ω-LIGHT-005A reference solver](experiments/omega_light_005a_coupled_energy.py)
+- [Ω-LIGHT-005A results](experiments/omega_light_005a_coupled_energy.csv)
