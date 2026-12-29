@@ -1,0 +1,4 @@
+period_steps,incident_probe_E2_integral,reflected_probe_E2_integral,slab_transmitted_probe_E2_integral,vacuum_transmitted_probe_E2_integral,reflected_to_incident_E2_ratio,slab_to_vacuum_transmitted_E2_ratio
+16,11.917439,3.624544,1.990387,11.916221,0.304138,0.167032
+24,16.177636,2.476480,11.462164,16.177636,0.153080,0.708519
+40,25.689493,3.172344,20.361790,25.690798,0.123488,0.792571
