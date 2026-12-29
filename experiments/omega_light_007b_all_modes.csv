@@ -1,0 +1,8 @@
+N,dx,dt,courant,gamma,fourier_mode,max_eigenvalue_modulus,classification
+32,2,0.5,0.25,0,0,1.000000000000000,no_amplification_above_roundoff
+32,2,0.5,0.25,0,1,1.000000000000000,no_amplification_above_roundoff
+32,2,0.5,0.25,0.15707963267948966,0,1.000000000000000,no_amplification_above_roundoff
+64,1,0.25,0.25,0,0,1.000000000000000,no_amplification_above_roundoff
+64,1,0.25,0.25,0.15707963267948966,0,1.000000000000000,no_amplification_above_roundoff
+128,0.5,0.125,0.25,0,0,1.000000000000000,no_amplification_above_roundoff
+128,0.5,0.125,0.25,0.15707963267948966,0,1.000000000000000,no_amplification_above_roundoff
