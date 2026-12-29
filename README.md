@@ -91,3 +91,10 @@ SYSTEM-FOUNDATION → WAVE-- → disturbance → propagation → observation →
 - [Ω-LIGHT-007C numerical balance-defect results](experiments/omega_light_007c_balance_defect.csv)
 
 Ω-LIGHT-007C derives the exact residual for the natural staggered field-plus-centered-oscillator energy of the explicit Ω-LIGHT-004 recurrence. The residual matches the measured one-step defect to floating-point precision, but is not identically zero. This candidate energy therefore does not close; no claim is made that all possible modified invariants are impossible.
+
+## Ω-LIGHT-007D — split energy-compatible reference
+- [Split Maxwell–Lorentz runner](experiments/omega_light_007d_split_energy.py)
+- [Six-run energy-balance results](experiments/omega_light_007d_split_energy.csv)
+- [Derivation and execution report](docs/OMEGA-LIGHT-007D-SPLIT-ENERGY-REFERENCE-2026-12-30.md)
+
+Ω-LIGHT-007D uses a symmetric exact split: Fourier-exact periodic staggered Maxwell subflow and locally exact Lorentz material subflow. Its energy balance closes to floating-point error in the six tested periodic homogeneous cases. It is not conventional leapfrog Yee/ADE and does not validate Ω-LIGHT-004.
