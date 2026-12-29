@@ -34,3 +34,7 @@ PASS only if periodic energy and open-boundary/spectral criteria pass. PARTIAL S
 
 ## Scope
 This test validates only the specified numerical schemes and configurations. It is not a claim of a universal Ω law.
+
+
+## Execution note — 2026-12-30
+A limited periodic Fourier-mode amplification diagnostic was committed separately. It found no growing eigenmode for the single tested mode m=1 across the six registered grid/damping combinations. This does **not** satisfy the required energy-identity derivation or periodic energy acceptance criteria. The preregistered comparison remains INCOMPLETE; no PASS is claimed. See `docs/OMEGA-LIGHT-007-EXECUTION-NOTE-2026-12-30.md` and `experiments/omega_light_007_amplification.csv`.
