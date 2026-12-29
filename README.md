@@ -85,3 +85,9 @@ SYSTEM-FOUNDATION → WAVE-- → disturbance → propagation → observation →
 - [Ω-LIGHT-007B all-mode audit report](docs/OMEGA-LIGHT-007B-ALL-MODE-AMPLIFICATION-2026-12-30.md)
 
 Ω-LIGHT-007B checks every unique Fourier mode on three periodic grids for two damping settings. No growing eigenmode was observed within these tested configurations. The exact discrete energy identity remains unproven; Ω-LIGHT-007 is still INCOMPLETE.
+
+- [Ω-LIGHT-007C exact balance-defect derivation and audit](docs/OMEGA-LIGHT-007C-BALANCE-DEFECT-2026-12-30.md)
+- [Ω-LIGHT-007C executable balance-defect runner](experiments/omega_light_007c_balance_defect.py)
+- [Ω-LIGHT-007C numerical balance-defect results](experiments/omega_light_007c_balance_defect.csv)
+
+Ω-LIGHT-007C derives the exact residual for the natural staggered field-plus-centered-oscillator energy of the explicit Ω-LIGHT-004 recurrence. The residual matches the measured one-step defect to floating-point precision, but is not identically zero. This candidate energy therefore does not close; no claim is made that all possible modified invariants are impossible.
