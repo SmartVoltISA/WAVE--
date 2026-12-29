@@ -35,3 +35,12 @@ SYSTEM-FOUNDATION → WAVE-- → disturbance → propagation → observation →
 - [Ω-LIGHT-002 domain-size control](experiments/omega_light_002_domain_control.json)
 
 Ω-LIGHT-002 validates the 1-D lossless interface and finite-slab cases against Fresnel and transfer-matrix references using directional Poynting-flux integrals. The reported pass is limited to the tested normal-incidence configurations; it is not a general physical-law claim.
+
+## Ω-LIGHT-003 / Ω-LIGHT-004
+- [Ω-LIGHT-003 exploratory Lorentz spectral report](docs/OMEGA-LIGHT-003-EXPLORATORY-REPORT-2026-12-30.md)
+- [Ω-LIGHT-003 frequency-domain runner](experiments/omega_light_003.py)
+- [Ω-LIGHT-003 raw spectral sweep](experiments/omega_light_003_spectral_raw.csv)
+- [Ω-LIGHT-003 aggregate summary](experiments/omega_light_003_summary.csv)
+- [Ω-LIGHT-004 preregistration: time-domain Lorentz ADE-FDTD](docs/OMEGA-LIGHT-004-PREREGISTRATION-2026-12-30.md)
+
+Ω-LIGHT-003 is an analytic frequency-domain Lorentz slab baseline, not an FDTD simulation. Its absorptance is defined as A=1−R−T, so closure is not an independent energy-balance validation. Ω-LIGHT-004 is preregistered to test a time-domain ADE-FDTD implementation and independent energy accounting.
