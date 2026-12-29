@@ -44,3 +44,13 @@ SYSTEM-FOUNDATION → WAVE-- → disturbance → propagation → observation →
 - [Ω-LIGHT-004 preregistration: time-domain Lorentz ADE-FDTD](docs/OMEGA-LIGHT-004-PREREGISTRATION-2026-12-30.md)
 
 Ω-LIGHT-003 is an analytic frequency-domain Lorentz slab baseline, not an FDTD simulation. Its absorptance is defined as A=1−R−T, so closure is not an independent energy-balance validation. Ω-LIGHT-004 is preregistered to test a time-domain ADE-FDTD implementation and independent energy accounting.
+
+## Ω-LIGHT-004 — Lorentz ADE-FDTD
+- [Execution report](docs/OMEGA-LIGHT-004-EXECUTION-REPORT-2026-12-30.md)
+- [Execution deviation and unresolved controls](docs/OMEGA-LIGHT-004-EXECUTION-DEVIATION-2026-12-30.md)
+- [ADE-FDTD runner](experiments/omega_light_004.py)
+- [Raw spectral measurements](experiments/omega_light_004_spectral_raw.csv)
+- [Grid-refinement summary](experiments/omega_light_004_summary.csv)
+- [Damping diagnostics](experiments/omega_light_004_dissipation.csv)
+
+Ω-LIGHT-004 has PARTIAL SUPPORT only: damped spectral results converge toward transfer-matrix references, but the lossless control and independent global energy balance remain unresolved.
