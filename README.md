@@ -27,3 +27,11 @@ SYSTEM-FOUNDATION → WAVE-- → disturbance → propagation → observation →
 - [Ω-LIGHT-001 probe diagnostics](experiments/omega_light_001_summary.csv)
 
 Ω-LIGHT-001 is an exploratory numerical test. Its E² probe ratios are not a complete Poynting-flux energy balance and must not be presented as validated physical energy fractions.
+
+- [Ω-LIGHT-002 preregistration](docs/OMEGA-LIGHT-002-PREREGISTRATION-2026-12-30.md)
+- [Ω-LIGHT-002 execution report](docs/OMEGA-LIGHT-002-EXECUTION-REPORT-2026-12-30.md)
+- [Ω-LIGHT-002 validation runner](experiments/omega_light_002.py)
+- [Ω-LIGHT-002 measured summary](experiments/omega_light_002_summary.csv)
+- [Ω-LIGHT-002 domain-size control](experiments/omega_light_002_domain_control.json)
+
+Ω-LIGHT-002 validates the 1-D lossless interface and finite-slab cases against Fresnel and transfer-matrix references using directional Poynting-flux integrals. The reported pass is limited to the tested normal-incidence configurations; it is not a general physical-law claim.
