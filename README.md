@@ -56,3 +56,9 @@ SYSTEM-FOUNDATION → WAVE-- → disturbance → propagation → observation →
 Ω-LIGHT-004 has PARTIAL SUPPORT only: damped spectral results converge toward transfer-matrix references, but the lossless control and independent global energy balance remain unresolved.
 - [Ω-LIGHT-004 lossless-control diagnostic correction](docs/OMEGA-LIGHT-004-LOSSLESS-CONTROL-DIAGNOSTIC-CORRECTION-2026-12-30.md)
 - [Ω-LIGHT-005 preregistration: conditioned lossless control and energy audit](docs/OMEGA-LIGHT-005-PREREGISTRATION-2026-12-30.md)
+## Ω-LIGHT-005A
+- [Discrete Lorentz oscillator energy identity report](docs/OMEGA-LIGHT-005A-OSCILLATOR-ENERGY-IDENTITY-2026-12-30.md)
+- [Oscillator identity test runner](experiments/omega_light_005a_oscillator_energy.py)
+- [Oscillator identity numerical results](experiments/omega_light_005a_oscillator_energy.csv)
+
+Ω-LIGHT-005A validates the isolated centered Lorentz ADE oscillator energy identity only. It is not a global Maxwell/Yee energy-balance validation.
