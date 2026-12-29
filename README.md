@@ -65,3 +65,9 @@ SYSTEM-FOUNDATION → WAVE-- → disturbance → propagation → observation →
 - [Ω-LIGHT-005A coupled Maxwell–Lorentz energy audit](docs/OMEGA-LIGHT-005A-COUPLED-ENERGY-AUDIT-2026-12-30.md)
 - [Ω-LIGHT-005A reference solver](experiments/omega_light_005a_coupled_energy.py)
 - [Ω-LIGHT-005A results](experiments/omega_light_005a_coupled_energy.csv)
+- [Ω-LIGHT-006 coupled energy audit](docs/OMEGA-LIGHT-006-COUPLED-ENERGY-AUDIT-2026-12-30.md)
+- [Ω-LIGHT-006 energy-compatible staggered reference runner](experiments/omega_light_006.py)
+- [Ω-LIGHT-006 six-run energy summary](experiments/omega_light_006_summary.csv)
+- [Ω-LIGHT-007 preregistration: explicit leapfrog ADE energy comparison](docs/OMEGA-LIGHT-007-PREREGISTRATION-2026-12-30.md)
+
+Ω-LIGHT-006 passes the discrete global energy identity for the implicit-midpoint staggered reference scheme only. It is not a validation of the explicit leapfrog Yee/ADE solver from Ω-LIGHT-004.
