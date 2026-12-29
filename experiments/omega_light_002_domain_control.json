@@ -1,0 +1,4 @@
+[
+  {"case":"single_interface","baseline_R":0.11199047192562882,"larger_domain_R":0.11199047192562882,"delta_R":0.0,"baseline_T":0.8882018794321873,"larger_domain_T":0.8882018794321873,"delta_T":0.0,"baseline_closure":1.0001923513578161,"larger_domain_closure":1.0001923513578161},
+  {"case":"finite_slab","baseline_R":0.36061394332738606,"larger_domain_R":0.36061394332738606,"delta_R":0.0,"baseline_T":0.6388889109657485,"larger_domain_T":0.6388889109657485,"delta_T":0.0,"baseline_closure":0.9995028542931733,"larger_domain_closure":0.9995028542931733}
+]
