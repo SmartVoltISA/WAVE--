@@ -54,3 +54,5 @@ SYSTEM-FOUNDATION → WAVE-- → disturbance → propagation → observation →
 - [Damping diagnostics](experiments/omega_light_004_dissipation.csv)
 
 Ω-LIGHT-004 has PARTIAL SUPPORT only: damped spectral results converge toward transfer-matrix references, but the lossless control and independent global energy balance remain unresolved.
+- [Ω-LIGHT-004 lossless-control diagnostic correction](docs/OMEGA-LIGHT-004-LOSSLESS-CONTROL-DIAGNOSTIC-CORRECTION-2026-12-30.md)
+- [Ω-LIGHT-005 preregistration: conditioned lossless control and energy audit](docs/OMEGA-LIGHT-005-PREREGISTRATION-2026-12-30.md)
