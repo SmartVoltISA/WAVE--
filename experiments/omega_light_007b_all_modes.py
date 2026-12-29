@@ -24,7 +24,7 @@ def main():
  rows=[]
  for n,dx in CASES:
   for gamma in GAMMAS:
-   vals=[(m,float(np.max(np.abs(np.linalg.eigvals(matrix(n,dx,m,gamma))))) for m in range(n//2+1)]
+   vals=[(m,float(np.max(np.abs(np.linalg.eigvals(matrix(n,dx,m,gamma)))))) for m in range(n//2+1)]
    rows.append(dict(N=n,dx=dx,dt=S*dx,courant=S,gamma=gamma,
     modes_checked=len(vals),max_spectral_radius=max(v for _,v in vals),
     mode_at_max=max(vals,key=lambda z:z[1])[0],min_spectral_radius=min(v for _,v in vals)))
