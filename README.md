@@ -71,3 +71,11 @@ SYSTEM-FOUNDATION → WAVE-- → disturbance → propagation → observation →
 - [Ω-LIGHT-007 preregistration: explicit leapfrog ADE energy comparison](docs/OMEGA-LIGHT-007-PREREGISTRATION-2026-12-30.md)
 
 Ω-LIGHT-006 passes the discrete global energy identity for the implicit-midpoint staggered reference scheme only. It is not a validation of the explicit leapfrog Yee/ADE solver from Ω-LIGHT-004.
+
+## Ω-LIGHT-007 — explicit ADE diagnostic
+- [Ω-LIGHT-007 preregistration and execution note](docs/OMEGA-LIGHT-007-PREREGISTRATION-2026-12-30.md)
+- [Ω-LIGHT-007 diagnostic report](docs/OMEGA-LIGHT-007-EXECUTION-NOTE-2026-12-30.md)
+- [Ω-LIGHT-007 amplification-matrix runner](experiments/omega_light_007.py)
+- [Ω-LIGHT-007 Fourier-mode eigenvalue results](experiments/omega_light_007_amplification.csv)
+
+Ω-LIGHT-007 is INCOMPLETE. A single-Fourier-mode amplification check found no growing eigenmode for six tested grid/damping cases, but the exact discrete energy identity for the explicit ADE recurrence has not yet been derived. No energy PASS or all-mode stability claim is made.
