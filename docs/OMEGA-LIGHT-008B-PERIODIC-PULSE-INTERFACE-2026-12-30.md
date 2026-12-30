@@ -10,7 +10,7 @@ N=256, Δx=1, Δt=0.125, T=350, carrier f=0.07, Lorentz resonance f0=0.12. The M
 
 ## Results
 Both damping configurations close the global energy balance to floating-point precision:
-- γ=0: relative residual approximately −3.1×10⁻¹³.
+- γ=0: relative residual −2.6654×10⁻¹³ (CSV value; absolute residual −1.1978×10⁻¹⁵).
 - γ=2π·0.025: relative residual approximately −1.3×10⁻¹⁴; approximately 99.9926% of the initial energy has been dissipated by T=350.
 
 For the lossless run, finite-window directional probe-flux diagnostics give R≈0.00929, T≈0.98860 and R+T≈0.99789. The monochromatic Lorentz-interface reference at f=0.07 is R≈0.00660, T≈0.99340. Absolute differences are approximately 0.0027 and 0.0048, within the provisional 0.03 diagnostic tolerance. These are pulse-window estimates, not a fully frequency-resolved scattering validation.
