@@ -106,3 +106,12 @@ SYSTEM-FOUNDATION → WAVE-- → disturbance → propagation → observation →
 - [Ω-LIGHT-008B scattering preregistration](docs/OMEGA-LIGHT-008B-PREREGISTRATION-2026-12-30.md)
 
 Ω-LIGHT-008A passes the heterogeneous periodic energy-balance test for two materials with different ε∞ and Lorentz strengths. The domain has two interfaces due to periodic boundaries. This is not yet an open-boundary pulse-scattering or Fresnel validation.
+
+## Ω-LIGHT-008B — pulse/interface diagnostic
+- [Ω-LIGHT-008B runner](experiments/omega_light_008b_periodic_pulse_interface.py)
+- [Ω-LIGHT-008B summary](experiments/omega_light_008b_summary.csv)
+- [Ω-LIGHT-008B probe traces](experiments/omega_light_008b_probe_traces.csv)
+- [Ω-LIGHT-008B execution report](docs/OMEGA-LIGHT-008B-PERIODIC-PULSE-INTERFACE-2026-12-30.md)
+- [Ω-LIGHT-008C open-domain preregistration](docs/OMEGA-LIGHT-008C-PREREGISTRATION-2026-12-30.md)
+
+Ω-LIGHT-008B closes global energy accounting in lossless and damped periodic heterogeneous pulse runs. The lossless finite-window probe flux is consistent with the monochromatic interface reference within the provisional tolerance. The strongly damped probe ratios are not valid interface coefficients because attenuation before the probes is substantial. This is PARTIAL, not an open-domain scattering PASS.
