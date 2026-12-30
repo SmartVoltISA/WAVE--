@@ -6,4 +6,4 @@ The preregistration specified N=128,256,512 and absorber thicknesses 80 and 160 
 
 No energy tolerance, material coefficient, damping coefficient, or acceptance threshold was changed. The deviation is limited to interpreting absorber thickness in physical units rather than keeping a fixed cell count across grids.
 
-The execution also uses PEC electric boundaries and conductive layers inside the domain. Therefore the outer boundary flux is zero by construction. A separate reflection-quality measurement was not completed; the full experiment remains PARTIAL despite the energy identity passing.
+The execution also uses PEC electric boundaries and conductive layers inside the domain. Therefore the outer boundary flux is zero by construction. An initial reflection-quality metric was not part of the combined energy runner. It was subsequently measured in the separate vacuum-only Ω-LIGHT-010B control. The combined Lorentz-material/absorber interface reflection remains untested, so the broader experiment remains PARTIAL.
