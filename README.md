@@ -181,3 +181,11 @@ The vacuum source-only control closes to floating-point precision. The explicit 
 - [Ω-LIGHT-010 preregistration](docs/OMEGA-LIGHT-010-PREREGISTRATION-2026-12-30.md)
 
 The combined implicit-midpoint Maxwell–Lorentz plus CN-conductivity model closes the tested discrete energy identity in 42 source-free controls and one source-work control. Maximum relative residual is 5.01×10⁻¹³; the source-work control residual is 3.22×10⁻¹⁴ relative. The exact operator identity and positive energy form were also checked. Overall status remains PARTIAL because a quantitative absorber-reflection metric was not completed. This does not validate the original explicit leapfrog Yee/ADE solver or a full CPML.
+
+## Ω-LIGHT-010B — vacuum absorber reflection diagnostic
+
+- [Ω-LIGHT-010B reflection runner](experiments/omega_light_010b_absorber_reflection.py)
+- [Ω-LIGHT-010B measured reflection ratios](experiments/omega_light_010b_absorber_reflection.csv)
+- [Ω-LIGHT-010B report](docs/OMEGA-LIGHT-010B-ABSORBER-REFLECTION-2026-12-30.md)
+
+The vacuum-only probe test measured reflected-flux ratios of about 9.1% for a 20-unit conductivity layer and 0.82% for a 40-unit layer, versus approximately 100% for a hard-PEC control. This is a finite-band 1-D vacuum result, not a dispersive-interface or CPML validation. Ω-LIGHT-010 overall remains PARTIAL for the combined Lorentz-interface reflection question.
