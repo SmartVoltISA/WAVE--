@@ -130,3 +130,12 @@ SYSTEM-FOUNDATION → WAVE-- → disturbance → propagation → observation →
 - [Ω-LIGHT-008C-B execution report](docs/OMEGA-LIGHT-008C-B-LORENTZ-INTERFACE-2026-12-30.md)
 
 Ω-LIGHT-008C-B reports partial support for a single-frequency open-domain Lorentz interface test. Lossless and damped directional-flux diagnostics are close to the discrete Yee/ADE interface reference; lossy transmission requires model-based attenuation de-embedding. Grid refinement improves the lossless comparison. This is not yet a broadband validation, a formally derived CPML, or a complete source-work/global-energy audit.
+
+
+## Ω-LIGHT-008C-C — Lorentz interface frequency sweep
+
+- [Eight-frequency sweep runner](experiments/omega_light_008c_c_spectral_sweep.py)
+- [16 measured narrowband runs and continuum Fresnel comparison](experiments/omega_light_008c_c_spectral_sweep.csv)
+- [Ω-LIGHT-008C-C report](docs/OMEGA-LIGHT-008C-C-SPECTRAL-SWEEP-2026-12-30.md)
+
+Ω-LIGHT-008C-C ran eight separate narrowband frequencies from 0.025 to 0.060 for γ=0 and γ=0.01. The measured coefficients agree with the continuum Lorentz/Fresnel reference within the provisional 0.03 tolerance for all sampled cases. Errors increase toward the high-frequency edge. Lossy transmission uses model-based attenuation de-embedding; the run does not establish a broadband response or independent global energy closure. Status: PARTIAL SUPPORT.
