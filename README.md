@@ -121,3 +121,12 @@ SYSTEM-FOUNDATION → WAVE-- → disturbance → propagation → observation →
 - [Execution report](docs/OMEGA-LIGHT-008C-A-ABSORBER-VALIDATION-2026-12-30.md)
 
 Ω-LIGHT-008C-A tests a 1-D matched-conductivity absorbing layer in vacuum before adding Lorentz dispersion. The 80-cell, σmax=0.12 candidate reduced the finite-window backward-flux diagnostic to about 6.31×10⁻⁵, compared with about 0.689 for the hard-boundary control. This is an absorber-only partial pass, not a full CPML, dispersive-interface, or energy-balance validation.
+
+
+## Ω-LIGHT-008C-B — open-domain Lorentz interface
+
+- [Lorentz ADE interface runner](experiments/omega_light_008c_b_interface_scattering.py)
+- [Measured scattering and refinement results](experiments/omega_light_008c_b_interface_scattering.csv)
+- [Ω-LIGHT-008C-B execution report](docs/OMEGA-LIGHT-008C-B-LORENTZ-INTERFACE-2026-12-30.md)
+
+Ω-LIGHT-008C-B reports partial support for a single-frequency open-domain Lorentz interface test. Lossless and damped directional-flux diagnostics are close to the discrete Yee/ADE interface reference; lossy transmission requires model-based attenuation de-embedding. Grid refinement improves the lossless comparison. This is not yet a broadband validation, a formally derived CPML, or a complete source-work/global-energy audit.
