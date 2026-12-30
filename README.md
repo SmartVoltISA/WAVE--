@@ -248,3 +248,12 @@ The homogeneous-vacuum backward-characteristic power ratio is below 0.001 in all
 - [Interface flux diagnostic report](docs/OMEGA-LIGHT-015B-INTERFACE-FLUX-DIAGNOSTIC-2026-12-30.md)
 
 An equivalent Python implementation recorded stagger-aligned E/H and integrated S=E·H. Lossless R and T errors decrease to 0.00318 and 0.00263 on the finest grid; damped R error decreases to 0.00317, but de-embedded damped T error remains 0.01387 and misses the preregistered 0.01 criterion. The energy residual remains at floating-point scale. The transmitted-side vacuum characteristic decomposition was rejected as impedance-inappropriate for a dispersive medium. Status: PARTIAL SUPPORT; Ω-LIGHT-015B remains INCOMPLETE. The exact committed Ω-LIGHT-015 runner was not executed as a new repository runner in this diagnostic.
+
+
+## Ω-LIGHT-016 — controlled integrator comparison
+
+- [Ω-LIGHT-016 runner](experiments/omega_light_016_integrator_comparison.py)
+- [Ω-LIGHT-016 measured results](experiments/omega_light_016_integrator_comparison.csv)
+- [Ω-LIGHT-016 report](docs/OMEGA-LIGHT-016-INTEGRATOR-COMPARISON-2026-12-30.md)
+
+The Ω symmetric Maxwell-shear/Lorentz-exact split was compared with RK4 on the same periodic homogeneous semi-discrete Maxwell–Lorentz system. In three tested grids, the Ω modified-energy drift stayed at floating-point level and runtime was about 1.5–2.0 times lower, while RK4 was more accurate against the fine-step reference. This is a narrow integrator trade-off, not yet a comparison with production Yee-ADE or an open-boundary heterogeneous scattering validation.
