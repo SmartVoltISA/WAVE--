@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Ω-LIGHT-009: candidate energy mechanisms for Lorentz coupling and absorption.
+"""Ω-LIGHT-009: exact staggered energy accounting for a CN conductivity absorber.
 
-The Lorentz reference is Ω-LIGHT-006's implicit-midpoint construction (see
-linked report); this runner isolates a Crank–Nicolson conductivity absorber
-on an open 1-D vacuum Yee grid and measures its discrete energy residual.
-The absorber is a candidate, not an exact energy-closure PASS.
+The Lorentz coupling reference remains Ω-LIGHT-006 implicit midpoint.
+For the open vacuum absorber, this runner uses the exact magnetic dissipation
+term implied by the three-level staggered energy and initializes H^{−1/2}
+consistently with E^0 and H^{+1/2}. This is an exploratory identity audit,
+not a preregistered Ω-Stand confirmation.
 """
 import csv
 import numpy as np
@@ -16,7 +17,6 @@ def cn_sponge(dt, dx=1.0, total_time=1450.0, n_cells=2000,
     x = np.arange(n_cells) * dx
     E = 0.01 * np.exp(-((x-pulse_center)/25.0)**2)
     H_plus = 0.5 * (E[:-1] + E[1:])
-    H_minus = H_plus.copy()
     sigma_e = np.zeros(n_cells)
     sigma_h = np.zeros(n_cells-1)
     layer_cells = layer_thickness / dx
@@ -28,6 +28,11 @@ def cn_sponge(dt, dx=1.0, total_time=1450.0, n_cells=2000,
         distance = min(i+0.5, n_cells-1-(i+0.5))
         if distance < layer_cells:
             sigma_h[i] = sigma_max * ((layer_cells-distance)/layer_cells)**3
+
+    # Enforce the first damped leapfrog H update exactly:
+    # (1+σdt/2)H^{+1/2} - (1-σdt/2)H^{-1/2} = -dt curl(E^0).
+    H_minus = ((1.0 + sigma_h*dt/2.0)*H_plus
+               + dt/dx*(E[1:]-E[:-1])) / (1.0 - sigma_h*dt/2.0)
 
     def energy(e, hm, hp):
         return 0.5 * dx * (np.sum(e*e) + np.sum(hp*hm))
@@ -47,9 +52,12 @@ def cn_sponge(dt, dx=1.0, total_time=1450.0, n_cells=2000,
         ah = (1.0-sigma_h*dt/2.0)/(1.0+sigma_h*dt/2.0)
         bh = dt/(1.0+sigma_h*dt/2.0)
         H_next = ah*H_plus - bh/dx*(E_next[1:]-E_next[:-1])
-        # Midpoint conductivity work; its remaining defect is measured, not hidden.
+
+        # Exact magnetic sink for U^n = 1/2(||E^n||² + <H^{n+1/2},H^{n-1/2}>):
+        # dt/4 <σH H^{n+1/2}, H^{n+3/2}+2H^{n+1/2}+H^{n-1/2}>.
         loss_e = dx*dt*np.sum(sigma_e*((E+E_next)/2.0)**2)
-        loss_h = dx*dt*np.sum(sigma_h*((H_plus+H_next)/2.0)**2)
+        loss_h = (dx*dt/4.0)*np.sum(
+            sigma_h*H_plus*(H_next+2.0*H_plus+H_minus))
         step_loss = loss_e + loss_h
         new_energy = energy(E_next, H_plus, H_next)
         step_residual = new_energy-old_energy+step_loss
@@ -59,7 +67,7 @@ def cn_sponge(dt, dx=1.0, total_time=1450.0, n_cells=2000,
     final = energy(E, H_minus, H_plus)
     residual = final+cumulative_loss-initial
     return {
-        "mechanism": "CN_conductivity_sponge",
+        "mechanism": "CN_conductivity_sponge_exact_staggered_accounting",
         "dx": dx, "dt": dt, "steps": steps,
         "initial_energy": initial, "final_energy": final,
         "conductivity_loss": cumulative_loss,
