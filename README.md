@@ -257,3 +257,12 @@ An equivalent Python implementation recorded stagger-aligned E/H and integrated 
 - [Ω-LIGHT-016 report](docs/OMEGA-LIGHT-016-INTEGRATOR-COMPARISON-2026-12-30.md)
 
 The Ω symmetric Maxwell-shear/Lorentz-exact split was compared with RK4 on the same periodic homogeneous semi-discrete Maxwell–Lorentz system. In three tested grids, the Ω modified-energy drift stayed at floating-point level and runtime was about 1.5–2.0 times lower, while RK4 was more accurate against the fine-step reference. This is a narrow integrator trade-off, not yet a comparison with production Yee-ADE or an open-boundary heterogeneous scattering validation.
+
+
+## Ω-LIGHT-017 — heterogeneous two-material pilot
+
+- [Ω-LIGHT-017 runner](experiments/omega_light_017_heterogeneous_integrator.py)
+- [Ω-LIGHT-017 measured results](experiments/omega_light_017_heterogeneous_integrator.csv)
+- [Ω-LIGHT-017 report](docs/OMEGA-LIGHT-017-HETEROGENEOUS-PILOT-2026-12-30.md)
+
+A periodic 1-D vacuum/Lorentz-dielectric material step was tested with the Ω local Maxwell-shear/Lorentz-exact split and RK4 on the same semi-discrete equations. The Ω modified-energy drift stayed at floating-point scale in the three tested lossless cases. RK4 was much more accurate against a fine-step reference; Ω timing was mixed. This is a heterogeneous energy-structure pilot, not open-boundary scattering validation or a production Yee-ADE comparison.
