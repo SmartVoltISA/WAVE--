@@ -213,3 +213,12 @@ Three candidates were compared: centered ADE leapfrog, explicit midpoint RK2, an
 - [Ω-LIGHT-013 modified-energy derivation and execution report](docs/OMEGA-LIGHT-013-LOCAL-MAXWELL-SPLIT-2026-12-30.md)
 
 Ω-LIGHT-013 replaces the Fourier Maxwell subflow with local nearest-neighbor shear updates and exact local Lorentz evolution. The derived positive modified energy closes to a maximum relative residual of 2.85×10⁻¹⁴ across six periodic homogeneous 1-D cases. All 33 unique Fourier modes per case show no growing eigenmode. This is a limited PASS for the tested modified-energy identity and linear modal checks, not yet heterogeneous or open-boundary validation.
+
+
+## Ω-LIGHT-014 — heterogeneous periodic modified-energy audit
+
+- [Ω-LIGHT-014 local heterogeneous runner](experiments/omega_light_014_heterogeneous_energy.py)
+- [Ω-LIGHT-014 six-run energy results](experiments/omega_light_014_heterogeneous_energy.csv)
+- [Ω-LIGHT-014 derivation and execution report](docs/OMEGA-LIGHT-014-HETEROGENEOUS-ENERGY-2026-12-30.md)
+
+The local Maxwell shear split extends to two periodic material regions with different ε∞ and Lorentz strengths when the modified magnetic term is weighted at the electric nodes: Hᵀ[I−h²/4 G diag(1/ε∞)Gᵀ]H. Across six tested cases, the maximum relative balance residual is 6.24×10⁻¹⁵ and the minimum modified magnetic eigenvalue is 0.99834. This is a limited energy-identity PASS, not an interface-scattering or open-boundary validation.
