@@ -110,7 +110,6 @@ SYSTEM-FOUNDATION → WAVE-- → disturbance → propagation → observation →
 ## Ω-LIGHT-008B — pulse/interface diagnostic
 - [Ω-LIGHT-008B runner](experiments/omega_light_008b_periodic_pulse_interface.py)
 - [Ω-LIGHT-008B summary](experiments/omega_light_008b_summary.csv)
-- [Ω-LIGHT-008B probe traces](experiments/omega_light_008b_probe_traces.csv)
 - [Ω-LIGHT-008B execution report](docs/OMEGA-LIGHT-008B-PERIODIC-PULSE-INTERFACE-2026-12-30.md)
 - [Ω-LIGHT-008C open-domain preregistration](docs/OMEGA-LIGHT-008C-PREREGISTRATION-2026-12-30.md)
 
