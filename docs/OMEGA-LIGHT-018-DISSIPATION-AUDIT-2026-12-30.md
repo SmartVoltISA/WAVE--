@@ -16,7 +16,8 @@ Can the Ω local Maxwell-shear + exact local Lorentz flow distinguish reversible
 - Time steps Δt=0.1, 0.05, 0.025.
 - Symmetric local Maxwell shear split and exact local 3×3 Lorentz matrix exponential.
 - Damping work integrated along each exact local material subflow with 24-point Gauss–Legendre quadrature.
-- The modified magnetic energy uses the heterogeneous operator weighting at the electric nodes; it is not replaced by a homogeneous scalar-ε expression.
+- A zero-field control was also run.
+- The modified magnetic energy uses the heterogeneous operator weighting at the electric nodes.
 
 ## Energy identity
 
@@ -31,27 +32,28 @@ where W_Lorentz is the time integral of γ V²/(Δε ω0²), summed over materia
 | 0 | 0.100 | 2.63e-15 | 0% |
 | 0 | 0.050 | -4.16e-15 | 0% |
 | 0 | 0.025 | -6.10e-15 | 0% |
-| 0.15708 | 0.100 | -1.39e-16 | 41.4353% |
-| 0.15708 | 0.050 | -2.63e-15 | 41.4355% |
-| 0.15708 | 0.025 | -6.38e-15 | 41.4355% |
+| 0.15708 | 0.100 | 0 | 41.4353% |
+| 0.15708 | 0.050 | -2.36e-15 | 41.4355% |
+| 0.15708 | 0.025 | -6.66e-15 | 41.4355% |
+| zero field | 0.050 | 0 | 0% |
 
-For Δt=0.05, region 1 dissipates 0.000744526 and region 2 dissipates 0.000551338 in the model's normalized energy units. The total is 0.001295864, or about 41.4355% of the initial modified energy.
+For Δt=0.05, region 1 dissipates 0.000744526 and region 2 dissipates 0.000551338 in normalized energy units. Total dissipation is 0.001295864, or 41.4355% of initial modified energy.
 
-Quadrature convergence was checked at orders 8, 12, 24 and 48 for Δt=0.05. The regional losses agreed to the displayed precision.
+Quadrature convergence was checked at orders 8, 12, 24 and 48 for Δt=0.05. Regional losses agreed to the displayed precision.
 
 ## Interpretation
 
-- The lossless control conserves the modified discrete energy to roundoff.
+- The lossless control conserves modified discrete energy to roundoff.
 - With damping, the decrease in stored modified energy is accounted for by independently integrated Lorentz dissipation.
-- The result is stable under the tested time-step refinement.
-- This is a meaningful mechanism-level result: physical damping is separated from unexplained numerical energy loss for this discrete model.
+- The result is stable under tested time-step refinement.
+- This separates modeled physical damping from unexplained numerical energy loss for this discrete model.
 
 ## Limits
 
 - Periodic 1-D model, two interfaces, no source and no open boundary.
 - No pulse reflection/transmission measurement.
 - No comparison with production Yee-ADE, RK4 or commercial solvers in this experiment.
-- The damping integral is numerical quadrature, albeit independently converged at the tested orders.
+- Damping integral is numerical quadrature, independently converged at tested orders.
 - No claim about arbitrary materials, multiple poles, nonlinear response or 2-D/3-D geometries.
 
 ## Reproduction
