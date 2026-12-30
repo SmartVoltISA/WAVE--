@@ -1,60 +1,76 @@
 # Ω-LIGHT-009 — candidate mechanisms for material coupling and absorption
 
 **Date:** 2026-12-30  
-**Status:** EXPLORATORY CANDIDATE; CN ABSORBER IMPROVES THE RESIDUAL BUT DOES NOT CLOSE IT
+**Status:** EXACT VACUUM CN-ABSORBER IDENTITY VERIFIED IN FOUR TESTED TIME STEPS; LORENTZ COUPLING REFERENCE RETAINED
 
 ## Why this experiment exists
 
-Ω-LIGHT-008C-E isolated two distinct balance defects:
+Ω-LIGHT-008C-E isolated two defects:
 
-1. The explicit centered Lorentz ADE recurrence is driven by E^n, while the Maxwell field update exchanges polarization work at an electric midpoint. The resulting defect is algebraic and matches the measured material-only residual.
-2. The split sponge damps both adjacent magnetic time levels. Reusing those damped values breaks the temporal relation used by the candidate leapfrog energy.
+1. Explicit centered Lorentz ADE is driven by E^n, while the Maxwell field update exchanges polarization work at an electric midpoint.
+2. The split sponge damps both adjacent magnetic time levels and breaks the leapfrog history relation used by the candidate energy.
 
-The purpose here is to identify a better absorber mechanism without hiding its remaining energy defect. Material coupling is compared against the already verified energy-compatible Ω-LIGHT-006 implicit-midpoint reference.
+This stage identifies mechanisms rather than hiding the residual with a fitted correction.
 
 ## Mechanism A — energy-compatible Lorentz coupling
 
-Ω-LIGHT-006 provides a concrete mechanism, not merely a numerical patch: advance the coupled Maxwell–Lorentz state with implicit midpoint. The field and material variables use the same temporal midpoint, so their exchange terms cancel in the discrete energy identity. The stored energy is a positive quadratic form and the only remaining change is the explicitly accounted Lorentz damping term.
+Ω-LIGHT-006 provides a concrete reference: advance the coupled Maxwell–Lorentz state with implicit midpoint. Field and material variables use the same temporal midpoint, so their exchange terms cancel in the discrete energy identity. The positive quadratic stored energy changes only by the explicitly accounted Lorentz damping term.
 
-Ω-LIGHT-006 previously closed this identity to approximately 1e-14 relative scale in its six tested periodic homogeneous cases. Ω-LIGHT-007D independently provides a second energy-compatible reference through symmetric exact Maxwell/Lorentz splitting, also for periodic homogeneous cases.
+Ω-LIGHT-006 previously closed this identity to approximately 1e-14 relative scale in six tested periodic homogeneous cases. Ω-LIGHT-007D independently provides an energy-compatible symmetric exact split reference in tested periodic homogeneous cases.
 
-**Limitation:** neither reference is the conventional explicit leapfrog Yee/ADE recurrence used in Ω-LIGHT-004. This identifies a reliable reference mechanism, but does not yet produce a drop-in explicit ADE replacement. Next we must derive a staggered explicit coupling whose polarization work has exactly the same temporal pairing as the Maxwell update, or retain the midpoint solver as the trusted reference.
+**Limitation:** neither is the conventional explicit leapfrog Yee/ADE recurrence from Ω-LIGHT-004. We have a trusted reference mechanism, but not yet a drop-in explicit ADE replacement. The next material task is to derive a staggered explicit coupling with exactly matching polarization-work pairing, then compare it against Ω-LIGHT-006.
 
 ## Mechanism B — Crank–Nicolson conductivity absorber
 
-The old sponge applies an ad hoc split damping factor to E and to both adjacent H time levels. The candidate tested here instead puts conductivity directly into each staggered Maxwell update using a centered (Crank–Nicolson) damping factor:
+The candidate absorber places conductivity directly into the staggered Maxwell updates:
 
-- E update: (1 + σE Δt/2) E^(n+1) = (1 − σE Δt/2) E^n + Δt curl(H^(n+1/2)).
-- H update: (1 + σH Δt/2) H^(n+3/2) = (1 − σH Δt/2) H^(n+1/2) − Δt curl(E^(n+1)).
+- Electric update: (1 + σE Δt/2) E^(n+1) = (1 − σE Δt/2) E^n + Δt curl(H^(n+1/2)).
+- Magnetic update: (1 + σH Δt/2) H^(n+3/2) = (1 − σH Δt/2) H^(n+1/2) − Δt curl(E^(n+1)).
 
-The measured conductivity loss uses midpoint field values:
-Δt Δx Σ[σE (E_mid)^2 + σH (H_mid)^2].
+The crucial result is that the magnetic dissipation term must be derived from the actual three-level staggered energy. For
 
-This is a better-aligned dissipative mechanism than multiplying both old and new magnetic levels by the same sponge factor. However, the candidate staggered energy plus this midpoint loss still has a nonzero residual. It is therefore a candidate improvement, not a proven exact energy identity.
+U^n = 1/2 Δx [||E^n||² + <H^(n+1/2), H^(n−1/2)>],
+
+the exact one-step conductivity loss is
+
+L^n = Δt Δx Σ σE [(E^(n+1)+E^n)/2]²
+      + (Δt Δx/4) Σ σH H^(n+1/2)
+        [H^(n+3/2) + 2H^(n+1/2) + H^(n−1/2)].
+
+The second term is not the usual continuum-looking σH times the square of the adjacent-half-step average. It comes from multiplying the two consecutive magnetic update equations by the shared middle magnetic state and adding them. This is the time-staggered accounting required by the chosen energy.
+
+A second required detail is initialization. H^(−1/2) must be consistent with E^0 and H^(+1/2) under the first damped magnetic update:
+
+H^(−1/2) = [(1+σH Δt/2)H^(+1/2) + Δt curl(E^0)] / (1−σH Δt/2),
+
+with curl sign following the implemented 1-D convention. Setting H^(−1/2)=H^(+1/2) creates a one-step startup defect.
 
 ## Results
 
-Open 1-D vacuum Yee grid, N=2000, dx=1, initial Gaussian pulse, cubic conductivity profile in 400-cell layers at both ends, σmax=0.12, total time 1450. Only dt was refined.
+Open 1-D vacuum Yee grid, N=2000, dx=1, initial Gaussian pulse, cubic conductivity profile in 400-cell layers at both ends, σmax=0.12, total time 1450. Four time steps were tested.
 
-| dt | Relative global residual | Absolute residual |
+| dt | Relative global residual | Maximum one-step residual |
 |---:|---:|---:|
-| 0.5 | 2.00748e-4 | 6.28874e-7 |
-| 0.25 | 1.00599e-4 | 3.15144e-7 |
-| 0.125 | 5.03280e-5 | 1.57660e-7 |
-| 0.0625 | 2.51675e-5 | 7.88413e-8 |
+| 0.5 | +3.32e-15 | 1.23e-18 |
+| 0.25 | +6.92e-16 | 1.30e-18 |
+| 0.125 | +7.20e-15 | 1.47e-18 |
+| 0.0625 | +3.74e-15 | 1.40e-18 |
 
-At dt=0.25, the relative residual is 0.01006%, versus 0.09545% for the earlier split-sponge isolated test: about 9.5 times smaller under these tested conditions. Halving dt approximately halves the accumulated residual. This is evidence of convergence, but not closure; the residual remains systematic.
+The global balance closes at floating-point precision in all four tested cases. This replaces the earlier candidate result in which the continuum-style magnetic midpoint loss and inconsistent initial magnetic history left a residual of about 0.01% at dt=0.25.
 
 ## Interpretation and decision
 
-- **Lorentz coupling:** implicit midpoint is the current energy-compatible reference mechanism. Keep it as the oracle while developing any explicit/staggered replacement.
-- **Absorber:** centered conductivity damping is a promising replacement for the old split sponge. It materially reduces the measured balance residual, but does not eliminate it.
-- Do not label either the new absorber or the combined open-domain scheme PASS.
-- The current residual should be decomposed further into exact discrete boundary flux, conductivity work, and time-staggering terms. In particular, derive the exact one-step identity for the CN conductivity update instead of assuming the continuum midpoint loss is its exact discrete sink.
+- **CN conductivity absorber:** the exact staggered energy identity is now derived and numerically verified for the tested 1-D open vacuum configuration, with fixed-E outer boundaries and the specified conductivity profile.
+- **Old split sponge:** remains rejected for this energy accounting; its simultaneous damping of adjacent H history levels is not the same update.
+- **Lorentz coupling:** implicit midpoint remains the energy-compatible material reference. The absorber result has not yet been combined with Lorentz ADE.
+- The magnetic loss expression is an exact algebraic balance term for this scheme. Its positivity should be checked for the full parameter/state domain before making a broad passivity claim.
+- This exploratory run is not a preregistered Ω-Stand confirmation. Do not call the combined dispersive open-domain solver PASS yet.
+
+## Next experiment
+
+Preregister a combined Maxwell–Lorentz plus CN-conductivity test. Required controls: vacuum with absorber, periodic Lorentz material without absorber, heterogeneous Lorentz material with absorber, zero-conductivity control, and a source-work control. The preregistration must fix the exact energy, exact magnetic history term, Lorentz damping term, boundary flux, tolerances, and refinement criteria before execution.
 
 ## Reproducibility
 
 Runner: `experiments/omega_light_009_mechanism_candidates.py`  
 Results: `experiments/omega_light_009_cn_sponge_candidates.csv`
-
-This was an exploratory candidate comparison, not a preregistered Ω-Stand confirmation. A preregistered follow-up must define the exact discrete energy, boundary-flux term, conductivity-loss term, grid/time refinement criteria, and negative controls before any PASS decision.
