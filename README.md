@@ -157,3 +157,11 @@ SYSTEM-FOUNDATION → WAVE-- → disturbance → propagation → observation →
 - [Ω-LIGHT-008C-E report](docs/OMEGA-LIGHT-008C-E-ISOLATED-DIAGNOSTICS-2026-12-30.md)
 
 The vacuum source-only control closes to floating-point precision. The explicit Lorentz ADE material-only residual matches the derived temporal coupling defect. The current split sponge also leaves a residual because damping both adjacent magnetic time levels disrupts the leapfrog history assumed by the candidate energy. Status: PARTIAL / ROOT CAUSES PARTIALLY ISOLATED.
+
+## Ω-LIGHT-009 — candidate mechanisms for material coupling and absorption
+
+- [Candidate mechanism runner](experiments/omega_light_009_mechanism_candidates.py)
+- [CN conductivity absorber refinement results](experiments/omega_light_009_cn_sponge_candidates.csv)
+- [Ω-LIGHT-009 mechanism report](docs/OMEGA-LIGHT-009-MECHANISM-CANDIDATES-2026-12-30.md)
+
+Ω-LIGHT-006 implicit midpoint remains the energy-compatible Maxwell–Lorentz reference. Ω-LIGHT-009 tests a centered Crank–Nicolson conductivity absorber as a replacement for the old split sponge. The candidate reduces the relative residual by about 9.5× at dt=0.25 in the tested vacuum case, and the residual decreases approximately linearly as dt is halved. It does not close exactly and is not a PASS; a discrete one-step conductivity energy identity and boundary-flux accounting remain required.
