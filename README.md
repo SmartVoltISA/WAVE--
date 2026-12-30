@@ -266,3 +266,12 @@ The Ω symmetric Maxwell-shear/Lorentz-exact split was compared with RK4 on the 
 - [Ω-LIGHT-017 report](docs/OMEGA-LIGHT-017-HETEROGENEOUS-PILOT-2026-12-30.md)
 
 A periodic 1-D vacuum/Lorentz-dielectric material step was tested with the Ω local Maxwell-shear/Lorentz-exact split and RK4 on the same semi-discrete equations. The Ω modified-energy drift stayed at floating-point scale in the three tested lossless cases. RK4 was much more accurate against a fine-step reference; Ω timing was mixed. This is a heterogeneous energy-structure pilot, not open-boundary scattering validation or a production Yee-ADE comparison.
+
+
+## Ω-LIGHT-018 — heterogeneous Lorentz dissipation audit
+
+- [Ω-LIGHT-018 runner](experiments/omega_light_018_dissipation_audit.py)
+- [Ω-LIGHT-018 measured results](experiments/omega_light_018_dissipation_audit.csv)
+- [Ω-LIGHT-018 report](docs/OMEGA-LIGHT-018-DISSIPATION-AUDIT-2026-12-30.md)
+
+For the tested periodic 1-D two-material Maxwell–Lorentz split, the lossless modified-energy residual is within about 6.1e-15; with Lorentz damping, independently integrated material dissipation closes the balance within about 6.7e-15. A zero-field control and quadrature-order convergence check were included. This is a limited discrete energy/dissipation identity validation, not an open-boundary scattering or production-solver benchmark.
