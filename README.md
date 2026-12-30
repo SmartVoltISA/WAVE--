@@ -98,3 +98,11 @@ SYSTEM-FOUNDATION → WAVE-- → disturbance → propagation → observation →
 - [Derivation and execution report](docs/OMEGA-LIGHT-007D-SPLIT-ENERGY-REFERENCE-2026-12-30.md)
 
 Ω-LIGHT-007D uses a symmetric exact split: Fourier-exact periodic staggered Maxwell subflow and locally exact Lorentz material subflow. Its energy balance closes to floating-point error in the six tested periodic homogeneous cases. It is not conventional leapfrog Yee/ADE and does not validate Ω-LIGHT-004.
+
+## Ω-LIGHT-008A — heterogeneous energy audit
+- [Ω-LIGHT-008A heterogeneous periodic energy runner](experiments/omega_light_008a_heterogeneous_energy.py)
+- [Ω-LIGHT-008A numerical results](experiments/omega_light_008a_heterogeneous_energy.csv)
+- [Ω-LIGHT-008A execution report](docs/OMEGA-LIGHT-008A-HETEROGENEOUS-ENERGY-2026-12-30.md)
+- [Ω-LIGHT-008B scattering preregistration](docs/OMEGA-LIGHT-008B-PREREGISTRATION-2026-12-30.md)
+
+Ω-LIGHT-008A passes the heterogeneous periodic energy-balance test for two materials with different ε∞ and Lorentz strengths. The domain has two interfaces due to periodic boundaries. This is not yet an open-boundary pulse-scattering or Fresnel validation.
