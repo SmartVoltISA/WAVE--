@@ -189,3 +189,11 @@ The combined implicit-midpoint Maxwell–Lorentz plus CN-conductivity model clos
 - [Ω-LIGHT-010B report](docs/OMEGA-LIGHT-010B-ABSORBER-REFLECTION-2026-12-30.md)
 
 The vacuum-only probe test measured reflected-flux ratios of about 9.1% for a 20-unit conductivity layer and 0.82% for a 40-unit layer, versus approximately 100% for a hard-PEC control. This is a finite-band 1-D vacuum result, not a dispersive-interface or CPML validation. Ω-LIGHT-010 overall remains PARTIAL for the combined Lorentz-interface reflection question.
+
+## Ω-LIGHT-011 — dispersive interface reflection
+
+- [Ω-LIGHT-011 frequency-domain runner](experiments/omega_light_011_dispersive_interface_reflection.py)
+- [Ω-LIGHT-011 grid summary and finest-grid measurements](experiments/omega_light_011_dispersive_interface_reflection_summary.csv)
+- [Ω-LIGHT-011 execution report](docs/OMEGA-LIGHT-011-DISPERSIVE-INTERFACE-REFLECTION-2026-12-30.md)
+
+The frequency-domain vacuum-to-Lorentz interface reflection converges toward the continuum Fresnel reference over eight frequencies and two damping settings. Across N=256,512,1024,2048 the mean absolute error decreases 0.08485 → 0.01329 → 0.00364 → 0.00159. At N=2048 the maximum absolute error is 0.00422; the vacuum termination control reflects at most 0.000467. This is PARTIAL SUPPORT for the tested 1-D frequency-domain interface, not a broadband pulse or explicit Yee/ADE validation.
