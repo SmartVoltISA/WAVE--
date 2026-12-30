@@ -222,3 +222,12 @@ Three candidates were compared: centered ADE leapfrog, explicit midpoint RK2, an
 - [Ω-LIGHT-014 derivation and execution report](docs/OMEGA-LIGHT-014-HETEROGENEOUS-ENERGY-2026-12-30.md)
 
 The local Maxwell shear split extends to two periodic material regions with different ε∞ and Lorentz strengths when the modified magnetic term is weighted at the electric nodes: Hᵀ[I−h²/4 G diag(1/ε∞)Gᵀ]H. Across six tested cases, the maximum relative balance residual is 6.24×10⁻¹⁵ and the minimum modified magnetic eigenvalue is 0.99834. This is a limited energy-identity PASS, not an interface-scattering or open-boundary validation.
+
+## Ω-LIGHT-015 — exploratory pulse/interface scattering pilot
+
+- [Ω-LIGHT-015 local split pulse runner](experiments/omega_light_015_interface_pulse.py)
+- [Ω-LIGHT-015 six-case pulse/interface results](experiments/omega_light_015_interface_pulse.csv)
+- [Ω-LIGHT-015 pilot report](docs/OMEGA-LIGHT-015-PULSE-INTERFACE-PILOT-2026-12-30.md)
+- [Ω-LIGHT-015B confirmatory preregistration](docs/OMEGA-LIGHT-015B-PREREGISTRATION-2026-12-30.md)
+
+Ω-LIGHT-015 tests a pulse incident on a vacuum-to-Lorentz interface using the heterogeneous local split. The modified-energy balance closes to approximately 1.7×10⁻¹³ or better across six cases. The carrier-window Fresnel estimates show qualitative refinement, with finest-grid absolute errors about 0.0096 in R and 0.0129 in damped T, but estimator bias and periodic-boundary controls remain unresolved. Status: PARTIAL SUPPORT, not a scattering PASS. Ω-LIGHT-015B preregisters the confirmatory estimator and controls.
