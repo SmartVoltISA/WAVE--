@@ -114,3 +114,10 @@ SYSTEM-FOUNDATION → WAVE-- → disturbance → propagation → observation →
 - [Ω-LIGHT-008C open-domain preregistration](docs/OMEGA-LIGHT-008C-PREREGISTRATION-2026-12-30.md)
 
 Ω-LIGHT-008B closes global energy accounting in lossless and damped periodic heterogeneous pulse runs. The lossless finite-window probe flux is consistent with the monochromatic interface reference within the provisional tolerance. The strongly damped probe ratios are not valid interface coefficients because attenuation before the probes is substantial. This is PARTIAL, not an open-domain scattering PASS.
+
+## Ω-LIGHT-008C-A — open-boundary absorber smoke test
+- [Vacuum absorber validation runner](experiments/omega_light_008c_absorber_validation.py)
+- [Measured absorber reflection diagnostics](experiments/omega_light_008c_absorber_validation.csv)
+- [Execution report](docs/OMEGA-LIGHT-008C-A-ABSORBER-VALIDATION-2026-12-30.md)
+
+Ω-LIGHT-008C-A tests a 1-D matched-conductivity absorbing layer in vacuum before adding Lorentz dispersion. The 80-cell, σmax=0.12 candidate reduced the finite-window backward-flux diagnostic to about 6.31×10⁻⁵, compared with about 0.689 for the hard-boundary control. This is an absorber-only partial pass, not a full CPML, dispersive-interface, or energy-balance validation.
