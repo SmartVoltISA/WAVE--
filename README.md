@@ -205,3 +205,11 @@ The frequency-domain vacuum-to-Lorentz interface reflection converges toward the
 - [Ω-LIGHT-012 report](docs/OMEGA-LIGHT-012-EXPLICIT-COUPLING-CANDIDATES-2026-12-30.md)
 
 Three candidates were compared: centered ADE leapfrog, explicit midpoint RK2, and symmetric Strang splitting. The Strang split (exact Fourier Maxwell subflow + exact local Lorentz subflow) closes the tested periodic homogeneous energy balance to a maximum relative residual of 8.74×10⁻¹³ and has second-order modal convergence. It avoids a global implicit solve, but it is not a local explicit Yee/ADE update; open boundaries and heterogeneous ε∞ remain untested.
+
+## Ω-LIGHT-013 — local spatial Maxwell split
+
+- [Ω-LIGHT-013 local split runner](experiments/omega_light_013_local_split.py)
+- [Ω-LIGHT-013 six-case energy and all-mode results](experiments/omega_light_013_local_split.csv)
+- [Ω-LIGHT-013 modified-energy derivation and execution report](docs/OMEGA-LIGHT-013-LOCAL-MAXWELL-SPLIT-2026-12-30.md)
+
+Ω-LIGHT-013 replaces the Fourier Maxwell subflow with local nearest-neighbor shear updates and exact local Lorentz evolution. The derived positive modified energy closes to a maximum relative residual of 2.85×10⁻¹⁴ across six periodic homogeneous 1-D cases. All 33 unique Fourier modes per case show no growing eigenmode. This is a limited PASS for the tested modified-energy identity and linear modal checks, not yet heterogeneous or open-boundary validation.
