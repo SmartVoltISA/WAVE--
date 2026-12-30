@@ -139,3 +139,12 @@ SYSTEM-FOUNDATION → WAVE-- → disturbance → propagation → observation →
 - [Ω-LIGHT-008C-C report](docs/OMEGA-LIGHT-008C-C-SPECTRAL-SWEEP-2026-12-30.md)
 
 Ω-LIGHT-008C-C ran eight separate narrowband frequencies from 0.025 to 0.060 for γ=0 and γ=0.01. The measured coefficients agree with the continuum Lorentz/Fresnel reference within the provisional 0.03 tolerance for all sampled cases. Errors increase toward the high-frequency edge. Lossy transmission uses model-based attenuation de-embedding; the run does not establish a broadband response or independent global energy closure. Status: PARTIAL SUPPORT.
+
+
+## Ω-LIGHT-008C-D — open-domain energy audit
+
+- [Discrete energy audit runner](experiments/omega_light_008c_d_energy_audit.py)
+- [Four-run energy accounting results](experiments/omega_light_008c_d_energy_audit.csv)
+- [Ω-LIGHT-008C-D execution report](docs/OMEGA-LIGHT-008C-D-ENERGY-AUDIT-2026-12-30.md)
+
+Ω-LIGHT-008C-D accounts for source work, candidate stored field/oscillator energy, Lorentz damping and sponge absorption. The global residual is within 0.33% of source work across four tested cases and decreases under grid/time refinement. A nonzero centered-ADE coupling defect and a small residual-minus-defect remainder remain; this is PARTIAL SUPPORT, not an exact energy-conservation PASS.
