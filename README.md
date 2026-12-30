@@ -284,3 +284,12 @@ For the tested periodic 1-D two-material Maxwell–Lorentz split, the lossless m
 - [Ω-LIGHT-019 report](docs/OMEGA-LIGHT-019-OPEN-BOUNDARY-AUDIT-2026-12-30.md)
 
 The tested implicit-midpoint 1-D Maxwell–Lorentz model separately accounts for Lorentz damping and conductivity-sponge absorption. In vacuum, the reflected/incident directional-flux ratio was about 100.05% for hard PEC, 2.6555% for a 30-unit sponge, and 0.2359% for a 50-unit sponge. Global energy residuals remained below about 1.2e-12. This is a sponge-terminated PEC approximation, not a true radiation boundary or CPML; overall open-boundary validation remains PARTIAL.
+
+
+## Ω-LIGHT-020 — bounded local split and sponge audit
+
+- [Ω-LIGHT-020 bounded local split runner](experiments/omega_light_020_bounded_split.py)
+- [Ω-LIGHT-020 12-case measurements](experiments/omega_light_020_bounded_split.csv)
+- [Ω-LIGHT-020 execution report](docs/OMEGA-LIGHT-020-BOUNDED-SPLIT-SPONGE-AUDIT-2026-12-30.md)
+
+The local nearest-neighbour Maxwell shear split plus exact local Lorentz flow was extended to a bounded 1-D grid with a symmetrically split electric conductivity sponge. The modified-energy/dissipation balance closes to a maximum relative residual of 4.52×10⁻¹⁴ across 12 tested cases. In the vacuum control, returned/incident probe-flux ratios are about 99.82% for hard PEC, 15.18% for a 30-cell sponge, and 4.45% for a 50-cell sponge. The sponge reduces boundary return but is not yet sufficiently matched for a strong absorber claim. This is a sponge-terminated PEC approximation, not a true radiation boundary or CPML; status: PARTIAL SUPPORT.
