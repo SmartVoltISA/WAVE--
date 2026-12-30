@@ -275,3 +275,12 @@ A periodic 1-D vacuum/Lorentz-dielectric material step was tested with the Ω lo
 - [Ω-LIGHT-018 report](docs/OMEGA-LIGHT-018-DISSIPATION-AUDIT-2026-12-30.md)
 
 For the tested periodic 1-D two-material Maxwell–Lorentz split, the lossless modified-energy residual is within about 6.1e-15; with Lorentz damping, independently integrated material dissipation closes the balance within about 6.7e-15. A zero-field control and quadrature-order convergence check were included. This is a limited discrete energy/dissipation identity validation, not an open-boundary scattering or production-solver benchmark.
+
+
+## Ω-LIGHT-019 — approximate open-boundary sponge audit
+
+- [Ω-LIGHT-019 runner](experiments/omega_light_019_open_boundary_audit.py)
+- [Ω-LIGHT-019 14-case measurements](experiments/omega_light_019_open_boundary_audit.csv)
+- [Ω-LIGHT-019 report](docs/OMEGA-LIGHT-019-OPEN-BOUNDARY-AUDIT-2026-12-30.md)
+
+The tested implicit-midpoint 1-D Maxwell–Lorentz model separately accounts for Lorentz damping and conductivity-sponge absorption. In vacuum, the reflected/incident directional-flux ratio was about 100.05% for hard PEC, 2.6555% for a 30-unit sponge, and 0.2359% for a 50-unit sponge. Global energy residuals remained below about 1.2e-12. This is a sponge-terminated PEC approximation, not a true radiation boundary or CPML; overall open-boundary validation remains PARTIAL.
