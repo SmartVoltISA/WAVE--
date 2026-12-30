@@ -197,3 +197,11 @@ The vacuum-only probe test measured reflected-flux ratios of about 9.1% for a 20
 - [Ω-LIGHT-011 execution report](docs/OMEGA-LIGHT-011-DISPERSIVE-INTERFACE-REFLECTION-2026-12-30.md)
 
 The frequency-domain vacuum-to-Lorentz interface reflection converges toward the continuum Fresnel reference over eight frequencies and two damping settings. Across N=256,512,1024,2048 the mean absolute error decreases 0.08485 → 0.01329 → 0.00364 → 0.00159. At N=2048 the maximum absolute error is 0.00422; the vacuum termination control reflects at most 0.000467. This is PARTIAL SUPPORT for the tested 1-D frequency-domain interface, not a broadband pulse or explicit Yee/ADE validation.
+
+## Ω-LIGHT-012 — explicit coupling candidates
+
+- [Ω-LIGHT-012 candidate runner](experiments/omega_light_012_explicit_candidates.py)
+- [Ω-LIGHT-012 six-case comparison results](experiments/omega_light_012_explicit_candidates.csv)
+- [Ω-LIGHT-012 report](docs/OMEGA-LIGHT-012-EXPLICIT-COUPLING-CANDIDATES-2026-12-30.md)
+
+Three candidates were compared: centered ADE leapfrog, explicit midpoint RK2, and symmetric Strang splitting. The Strang split (exact Fourier Maxwell subflow + exact local Lorentz subflow) closes the tested periodic homogeneous energy balance to a maximum relative residual of 8.74×10⁻¹³ and has second-order modal convergence. It avoids a global implicit solve, but it is not a local explicit Yee/ADE update; open boundaries and heterogeneous ε∞ remain untested.
