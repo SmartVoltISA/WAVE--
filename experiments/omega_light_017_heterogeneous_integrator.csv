@@ -1,0 +1,4 @@
+dx,dt,N,steps,omega_error_vs_fine_RK4,rk4_error_vs_fine_RK4,omega_modified_energy_relative_drift,omega_runtime_median_s,rk4_runtime_median_s,omega_over_rk4_runtime,timing_repeats,reference_substeps
+1.0,0.08,128,100,5.0e-05,8.159524e-08,1.753149e-16,0.034168,0.027674,1.234658,5,800
+0.5,0.04,256,200,1.4e-05,5.434839e-09,-5.259328e-16,0.027362,0.040972,0.667823,5,1600
+0.25,0.02,512,400,4.0e-06,3.451572e-10,8.765495e-16,0.094142,0.142157,0.662239,5,3200
