@@ -30,7 +30,7 @@ def modified_energy(E, H, P, V, h):
     material = np.sum(P*P/DELTA + V*V/(DELTA*W0*W0))
     return 0.5*DX*(np.sum(EPS*E*E) + magnetic + material)
 
-def run(dt, gamma, quadrature_order=24):
+def run(dt, gamma, quadrature_order=24, zero_control=False):
     h = dt/2
     matrices = [
         np.array([[0., 0., -1./ep], [0., 0., 1.],
@@ -40,7 +40,10 @@ def run(dt, gamma, quadrature_order=24):
     propagators = [la.expm(dt*m) for m in matrices]
     nodes, weights = np.polynomial.legendre.leggauss(quadrature_order)
     qprops = [[la.expm(0.5*dt*(q+1)*m) for m in matrices] for q in nodes]
-    E, H, P, V = [a.copy() for a in (E0, H0, P0, V0)]
+    state = [a.copy() for a in (E0, H0, P0, V0)]
+    if zero_control:
+        state = [np.zeros(N) for _ in range(4)]
+    E, H, P, V = state
     initial = modified_energy(E, H, P, V, h)
     loss_by_region = np.zeros(2)
     max_step = 0.0
@@ -52,36 +55,36 @@ def run(dt, gamma, quadrature_order=24):
         for j, mask in enumerate(MASKS):
             new_state[:, mask] = propagators[j] @ old_state[:, mask]
         E, P, V = new_state
+        step_loss = np.zeros(2)
         if gamma:
             for q, weight in enumerate(weights):
                 for j, (_, de) in enumerate(MATERIALS):
                     vq = (qprops[q][j] @ old_state[:, MASKS[j]])[2]
-                    loss_by_region[j] += (
-                        dt*weight/2*DX
-                        * np.sum(gamma*vq*vq/(de*W0*W0))
-                    )
+                    step_loss[j] += (dt*weight/2*DX
+                        * np.sum(gamma*vq*vq/(de*W0*W0)))
+        loss_by_region += step_loss
         E, H = maxwell_local(E, H, h)
         after = modified_energy(E, H, P, V, h)
-        max_step = max(max_step, abs(after-before+np.sum(
-            [0.0]  # per-step loss is accumulated below in the audit implementation
-        )))
+        max_step = max(max_step, abs(after-before+float(np.sum(step_loss))))
     final = modified_energy(E, H, P, V, h)
     total_loss = float(np.sum(loss_by_region))
     return {
-        "dt": dt, "gamma": gamma, "N": N, "steps": round(T_END/dt),
+        "dt": dt, "gamma": gamma, "zero_control": zero_control,
+        "N": N, "steps": round(T_END/dt),
         "initial_modified_energy": float(initial),
         "final_modified_energy": float(final),
         "loss_region_1": float(loss_by_region[0]),
         "loss_region_2": float(loss_by_region[1]),
         "total_lorentz_dissipation": total_loss,
-        "dissipation_fraction": total_loss/initial,
-        "relative_global_balance_residual": float((final+total_loss-initial)/initial),
+        "dissipation_fraction": float(total_loss/initial) if initial else 0.0,
+        "relative_global_balance_residual": float((final+total_loss-initial)/initial) if initial else float(final),
         "max_one_step_balance_residual": float(max_step),
         "quadrature_order": quadrature_order,
     }
 
 def main():
     rows = [run(dt, gamma) for gamma in GAMMAS for dt in DTS]
+    rows.append(run(0.05, 2.0*np.pi*0.025, zero_control=True))
     with open("omega_light_018_dissipation_audit.csv", "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=list(rows[0]))
         writer.writeheader()
