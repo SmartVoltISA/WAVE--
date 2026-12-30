@@ -240,3 +240,11 @@ The local Maxwell shear split extends to two periodic material regions with diff
 - [Vacuum-control execution report](docs/OMEGA-LIGHT-015B-VACUUM-CONTROLS-2026-12-30.md)
 
 The homogeneous-vacuum backward-characteristic power ratio is below 0.001 in all six tested grid/domain cases (1.56×10⁻⁵ to 1.22×10⁻⁴). Doubling the periodic domain from 512 to 1024 does not change the result within the tested pre-wrap observation window. This is a limited vacuum-control PASS only; interface directional-flux validation, pulse/frequency sweeps, and the discrete-interface reference remain outstanding. Overall Ω-LIGHT-015B is INCOMPLETE.
+
+
+## Ω-LIGHT-015B — interface directional-flux diagnostic
+
+- [Directional Poynting-flux diagnostic CSV](experiments/omega_light_015b_interface_flux_diagnostic.csv)
+- [Interface flux diagnostic report](docs/OMEGA-LIGHT-015B-INTERFACE-FLUX-DIAGNOSTIC-2026-12-30.md)
+
+An equivalent Python implementation recorded stagger-aligned E/H and integrated S=E·H. Lossless R and T errors decrease to 0.00318 and 0.00263 on the finest grid; damped R error decreases to 0.00317, but de-embedded damped T error remains 0.01387 and misses the preregistered 0.01 criterion. The energy residual remains at floating-point scale. The transmitted-side vacuum characteristic decomposition was rejected as impedance-inappropriate for a dispersive medium. Status: PARTIAL SUPPORT; Ω-LIGHT-015B remains INCOMPLETE. The exact committed Ω-LIGHT-015 runner was not executed as a new repository runner in this diagnostic.
