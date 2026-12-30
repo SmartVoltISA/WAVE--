@@ -171,3 +171,13 @@ The vacuum source-only control closes to floating-point precision. The explicit 
 - [Ω-LIGHT-010 preregistration](docs/OMEGA-LIGHT-010-PREREGISTRATION-2026-12-30.md)
 
 Ω-LIGHT-010 is preregistered but not yet executed. It will test the coupled implicit-midpoint Maxwell–Lorentz system with conductivity absorber layers, including isolated vacuum, material, absorber, combined, and zero-field controls. No result is claimed yet.
+
+## Ω-LIGHT-010 — coupled Maxwell–Lorentz and conductivity absorber
+
+- [Ω-LIGHT-010 runner](experiments/omega_light_010_coupled_energy_audit.py)
+- [Ω-LIGHT-010 numerical audit CSV](experiments/omega_light_010_coupled_energy_audit.csv)
+- [Ω-LIGHT-010 execution report](docs/OMEGA-LIGHT-010-EXECUTION-REPORT-2026-12-30.md)
+- [Ω-LIGHT-010 execution deviation](docs/OMEGA-LIGHT-010-EXECUTION-DEVIATION-2026-12-30.md)
+- [Ω-LIGHT-010 preregistration](docs/OMEGA-LIGHT-010-PREREGISTRATION-2026-12-30.md)
+
+The combined implicit-midpoint Maxwell–Lorentz plus CN-conductivity model closes the tested discrete energy identity in 42 source-free controls and one source-work control. Maximum relative residual is 5.01×10⁻¹³; the source-work control residual is 3.22×10⁻¹⁴ relative. The exact operator identity and positive energy form were also checked. Overall status remains PARTIAL because a quantitative absorber-reflection metric was not completed. This does not validate the original explicit leapfrog Yee/ADE solver or a full CPML.
