@@ -165,3 +165,9 @@ The vacuum source-only control closes to floating-point precision. The explicit 
 - [Ω-LIGHT-009 mechanism report](docs/OMEGA-LIGHT-009-MECHANISM-CANDIDATES-2026-12-30.md)
 
 Ω-LIGHT-006 implicit midpoint remains the energy-compatible Maxwell–Lorentz reference. Ω-LIGHT-009 derives the exact magnetic conductivity-loss term for the three-level staggered energy and initializes the first magnetic half-step consistently. The CN conductivity absorber then closes the tested open-vacuum energy balance to floating-point precision (relative residual 6.9×10⁻¹⁶ at dt=0.25). This is an exploratory identity verification for the tested 1-D vacuum configuration, not yet a preregistered Ω-Stand confirmation or a combined dispersive open-domain PASS.
+
+## Ω-LIGHT-010 — preregistered coupled absorber audit
+
+- [Ω-LIGHT-010 preregistration](docs/OMEGA-LIGHT-010-PREREGISTRATION-2026-12-30.md)
+
+Ω-LIGHT-010 is preregistered but not yet executed. It will test the coupled implicit-midpoint Maxwell–Lorentz system with conductivity absorber layers, including isolated vacuum, material, absorber, combined, and zero-field controls. No result is claimed yet.
