@@ -231,3 +231,12 @@ The local Maxwell shear split extends to two periodic material regions with diff
 - [Ω-LIGHT-015B confirmatory preregistration](docs/OMEGA-LIGHT-015B-PREREGISTRATION-2026-12-30.md)
 
 Ω-LIGHT-015 tests a pulse incident on a vacuum-to-Lorentz interface using the heterogeneous local split. The modified-energy balance closes to approximately 1.7×10⁻¹³ or better across six cases. The carrier-window Fresnel estimates show qualitative refinement, with finest-grid absolute errors about 0.0096 in R and 0.0129 in damped T, but estimator bias and periodic-boundary controls remain unresolved. Status: PARTIAL SUPPORT, not a scattering PASS. Ω-LIGHT-015B preregisters the confirmatory estimator and controls.
+
+
+## Ω-LIGHT-015B — vacuum propagation and domain-size controls
+
+- [Vacuum control runner](experiments/omega_light_015b_vacuum_controls.py)
+- [Six vacuum-control results](experiments/omega_light_015b_vacuum_controls.csv)
+- [Vacuum-control execution report](docs/OMEGA-LIGHT-015B-VACUUM-CONTROLS-2026-12-30.md)
+
+The homogeneous-vacuum backward-characteristic power ratio is below 0.001 in all six tested grid/domain cases (1.56×10⁻⁵ to 1.22×10⁻⁴). Doubling the periodic domain from 512 to 1024 does not change the result within the tested pre-wrap observation window. This is a limited vacuum-control PASS only; interface directional-flux validation, pulse/frequency sweeps, and the discrete-interface reference remain outstanding. Overall Ω-LIGHT-015B is INCOMPLETE.
