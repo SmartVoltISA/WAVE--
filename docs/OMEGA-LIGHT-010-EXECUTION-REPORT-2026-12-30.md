@@ -76,7 +76,7 @@ The source-work control produced:
 
 This is not a PASS for the original explicit leapfrog Yee/ADE solver. The material mechanism here is implicit midpoint, consistent with Ω-LIGHT-006. It is also not a validation of a full CPML, broadband reflection performance, 2-D/3-D propagation, or arbitrary dispersive media.
 
-Overall Ω-LIGHT-010 remains **PARTIAL** against its full preregistration because a quantitative absorber-reflection metric was not included in this execution. Energy balance and source-work accounting passed; absorber quality as a low-reflection termination remains to be tested separately.
+Ω-LIGHT-010B subsequently measured vacuum pulse reflection from the conductivity termination. The measured reflected-flux ratio was about 9.1% for physical layer thickness 20 and 0.82% for thickness 40, versus approximately 100% for the hard-PEC control. This supports the absorber mechanism in vacuum. The combined Lorentz-material plus absorber reflection/interface response has not yet been isolated, so the broader Ω-LIGHT-010 scope remains **PARTIAL**.
 
 ## 6. Next work
 
