@@ -148,3 +148,12 @@ SYSTEM-FOUNDATION → WAVE-- → disturbance → propagation → observation →
 - [Ω-LIGHT-008C-D execution report](docs/OMEGA-LIGHT-008C-D-ENERGY-AUDIT-2026-12-30.md)
 
 Ω-LIGHT-008C-D accounts for source work, candidate stored field/oscillator energy, Lorentz damping and sponge absorption. The global residual is within 0.33% of source work across four tested cases and decreases under grid/time refinement. A nonzero centered-ADE coupling defect and a small residual-minus-defect remainder remain; this is PARTIAL SUPPORT, not an exact energy-conservation PASS.
+
+
+## Ω-LIGHT-008C-E — isolated energy-mechanism diagnostics
+
+- [Isolated diagnostic runner](experiments/omega_light_008c_e_isolated_diagnostics.py)
+- [Five isolated/control runs](experiments/omega_light_008c_e_isolated_diagnostics.csv)
+- [Ω-LIGHT-008C-E report](docs/OMEGA-LIGHT-008C-E-ISOLATED-DIAGNOSTICS-2026-12-30.md)
+
+The vacuum source-only control closes to floating-point precision. The explicit Lorentz ADE material-only residual matches the derived temporal coupling defect. The current split sponge also leaves a residual because damping both adjacent magnetic time levels disrupts the leapfrog history assumed by the candidate energy. Status: PARTIAL / ROOT CAUSES PARTIALLY ISOLATED.
